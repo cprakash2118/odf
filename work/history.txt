@@ -1,0 +1,190 @@
+    1  uptime 
+    2  mkdir work 
+    3  cd work/
+    4  pwd
+    5  ll
+    6  vim config.yaml 
+    7  oc get sc 
+    8  oc login -u admin -p redhatocp https://api.ocp4.example.com:6443 
+    9  oc get sc 
+   10  oc whoami --show-console 
+   11  ssh core@192.168.50.13
+   12  ll
+   13  vim config.yaml 
+   14  oc get storagecluster -n openshift-storage 
+   15  vim config.yaml 
+   16  oc get sc
+   17  vim config.yaml 
+   18  oc get storagecluster -n openshift-storage 
+   19  oc get og,ip,sub,csv -n openshift-storage 
+   20  oc get sc 
+   21  vim config.yaml 
+   22  oc get pvc -n openshift-monitoring 
+   23  vim config.yaml 
+   24  oc -n openshift-monitoring get configmap cluster-monitoring-config
+   25  oc create configmap cluster-monitoring-config --from-file config.yaml=config.yaml -n openshift-monitoring
+   26  oc -n openshift-monitoring get configmap cluster-monitoring-config
+   27  oc get pvc -n openshift-monitoring 
+   28  vim config.yaml 
+   29  oc get pvc -n openshift-monitoring 
+   30  oc get pods -n openshift-monitoring 
+   31  oc get cm -n openshift-monitoring 
+   32  oc get pvc -n openshift-monitoring 
+   33  oc edit cm cluster-monitoring-config -n openshift-monitoring 
+   34  ll
+   35  mkdir new
+   36  cd new/
+   37  pwd
+   38  ll
+   39  oc extract cm/cluster-monitoring-config --to=- -n openshift-monitoring 
+   40  oc get sc
+   41  cd ..
+   42  vim config.yaml 
+   43  oc delete cm cm cluster-monitoring-config -n openshift-monitoring
+   44  oc create configmap cluster-monitoring-config --from-file config.yaml=config.yaml -n openshift-monitoring
+   45  oc get pvc -n openshift-monitoring 
+   46  vim config.yaml 
+   47  oc get pvc -n openshift-monitoring 
+   48  oc extract cm/cluster-monitoring-config --to=- -n openshift-monitoring 
+   49  oc get pvc -n openshift-monitoring 
+   50  #oc create configmap cluster-monitoring-config --from-file config.yaml=config.yaml -n openshift-monitoring
+   51  oc get pvc -n openshift-monitoring 
+   52  oc get persistentvolumeclaims -n openshift-monitoring 
+   53  oc get sc
+   54  oc get events | grep cluster-monitoring-config
+   55  oc get events -n openshift-monitoring | grep cluster-monitoring-config
+   56  oc get persistentvolumeclaims -n openshift-monitoring 
+   57  vim config.yaml 
+   58  oc delete cm cluster-monitoring-config -n openshift-monitoring 
+   59  ll
+   60  #oc create configmap cluster-monitoring-config --from-file config.yaml=config.yaml -n openshift-monitoring
+   61  vim config.yaml 
+   62  oc create configmap cluster-monitoring-config --from-file config.yaml=config.yaml -n openshift-monitoring
+   63  oc get pvc -n openshift-monitoring 
+   64  oc edit configmap cluster-monitoring-config -n openshift-monitoring
+   65  oc get pvc -n openshift-monitoring 
+   66  oc edit configmap cluster-monitoring-config -n openshift-monitoring
+   67  oc get pvc -n openshift-monitoring 
+   68  oc edit configmap cluster-monitoring-config -n openshift-monitoring
+   69  oc get pv | grep pvc-91b5a8e1-4fae-4248-8e4c-1eed8fd6dea7
+   70  oc get statefulset -n openshift-monitoring 
+   71  touch htpasswd-file 
+   72  htpasswd -b -B htpasswd-file Beebie redhat 
+   73  htpasswd -b -B htpasswd-file bowie redhat 
+   74  vim htpasswd-file 
+   75  oc get pods -n openshift-authenticationn
+   76  oc get pods -n openshift-authentication
+   77  oc new-project ballon
+   78  oc get pods -n openshift-authentication
+   79  cat htpasswd-file 
+   80  oc login -u bowie -p redhat 
+   81  oc login -u beebie -p redhat 
+   82  oc login -u admin -p redhatocp https://api.ocp4.example.com:6443 
+   83  oc adm policy add-role-to-user view beebie -n ballon 
+   84  oc adm policy add-role-to-user edit bowie -n ballon 
+   85  oc login -u bowie -p redhat 
+   86  oc project -q
+   87  oc project ballon 
+   88  oc project -q
+   89  oc create serviceaccount app-sa
+   90  oc login -u admin -p redhatocp https://api.ocp4.example.com:6443 
+   91  ll
+   92  q4-limitrange-pvc.yaml 
+   93  vim q4-limitrange-pvc.yaml 
+   94  oc create -f q4-limitrange-pvc.yaml --save-config -n ballon 
+   95  vim q4-limitrange-pvc.yaml 
+   96  oc create -f q4-limitrange-pvc.yaml --save-config -n ballon 
+   97  oc get limitranges resource-limits-pvc-ex370 
+   98  oc describe limitranges resource-limits-pvc-ex370 
+   99  oc get sc 
+  100  oc create quota --help |less
+  101  #oc create quota my-quota --hard=cpu=1,memory=1G,pods=2,services=3,replicationcontrollers=2,resourcequotas=1,secrets=5,persistentvolumeclaims=10
+  102  #oc create quota project-name-quota --hard=requests.storage=2Gi,persistentvolumeclaims=5,
+  103  oc get sc
+  104  oc edit sc giga
+  105  #storage.k8s.io/v1
+  106  #oc create quota project-name-quota --hard=requests.storage=2Gi,persistentvolumeclaims=5,giga.storageclass.storage.k8s.io/requests.storage=1Gi,giga.storageclass.storage.k8s.io/persistentvolumeclaims=5 -n stratum
+  107  oc new-project stratum
+  108  oc create quota project-name-quota --hard=requests.storage=2Gi,persistentvolumeclaims=5,giga.storageclass.storage.k8s.io/requests.storage=1Gi,giga.storageclass.storage.k8s.io/persistentvolumeclaims=5 -n stratum
+  109  oc describe resourcequotas -n stratum
+  110  oc projects | grep bal
+  111  oc project ballon 
+  112  oc get pods
+  113  oc new-app myapp httpd
+  114  oc new-app myapp httpd:latest
+  115  oc whoami 
+  116  oc get is -n openshift | hrep httpd
+  117  oc whoami 
+  118  oc get is -n openshift | grep httpd
+  119  oc get istag -n openshift | grep httpd
+  120  oc new-app myapp httpd:2.4-ubi9
+  121  oc new-app --name myapp httpd:2.4-ubi9
+  122  oc get pods
+  123  watch oc get pods
+  124  watch 4 oc get pods
+  125  watch -n 4 oc get pods
+  126  oc get pods
+  127  ll
+  128  vim q7-pvc-fs-rwx.yaml
+  129  oc get sc 
+  130  vim q7-pvc-fs-rwx.yaml
+  131  oc project -q 
+  132  oc get pvc 
+  133  oc get pods
+  134  oc create -f q7-pvc-fs-rwx.yaml 
+  135  vim q7-pvc-fs-rwx.yaml
+  136  oc create -f q7-pvc-fs-rwx.yaml 
+  137  oc get pvc 
+  138  oc get deployment -o yaml myapp > q7-deployment-fs-rwx.yaml
+  139  vim q7-deployment-fs-rwx.yaml 
+  140  oc get pods
+  141  oc describe pod myapp-95c85c59c-bfh8j |less
+  142  oc apply -f q7-deployment-fs-rwx.yaml
+  143  oc get pods 
+  144  oc rsh myapp-59c858b9f7-njtcv 
+  145  oc edit deployment myapp 
+  146  oc get pods 
+  147  oc rsh myapp-5b788c9bd7-7rrgv 
+  148  oc describe pod myapp-5b788c9bd7-7rrgv |less
+  149  oc create sa app-as 
+  150  oc get scc 
+  151  oc get scc  |less
+  152  #privileged
+  153  oc adm policy add-scc-to-user privileged -z app-sa 
+  154  oc edit deployment myapp 
+  155  oc get pods
+  156  oc rsh myapp-5b788c9bd7-7rrgv 
+  157  oc edit deployment myapp 
+  158  oc get pods
+  159  oc rsh myapp-574ccbc9c8-8vk5q 
+  160  oc get pods 
+  161  oc expose service myapp 
+  162  oc get pods
+  163  oc get route 
+  164  curl http://myapp-ballon.apps.ocp4.example.com
+  165  oc delete pod myapp-574ccbc9c8-8vk5q 
+  166  curl http://myapp-ballon.apps.ocp4.example.com
+  167  oc get sc 
+  168  oc new-app --name yourapp httpd
+  169  oc get pods
+  170  ll
+  171  cp -rpv q7-pvc-fs-rwx.yaml q8-pvc-rbd-rwo.yaml
+  172  oc get sc
+  173  mv q8-pvc-rbd-rwo.yaml q8-pvc-fs-rwo.yaml 
+  174  vim q8-pvc-fs-rwo.yaml 
+  175  oc create -f q8-pvc-fs-rwo.yaml 
+  176  oc get pvc 
+  177  ll
+  178  oc get deployment -o yaml myapp > q7-deployment-fs-rwx.yaml
+  179  vim q7-deployment-fs-rwx.yaml 
+  180  oc get deployment yourapp -o yaml > q8-deployment-fs-rw0.yaml 
+  181  vim q8-deployment-fs-rw0.yaml 
+  182  vim q7-deployment-fs-rwx.yaml 
+  183  vim q8-deployment-fs-rw0.yaml 
+  184  vim q7-deployment-fs-rwx.yaml 
+  185  vim q8-deployment-fs-rw0.yaml 
+  186  oc apply -f q8-deployment-fs-rw0.yaml 
+  187  oc get pods
+  188  oc get pvc 
+  189  ll
+  190  history > history.txt 

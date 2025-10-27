@@ -1,0 +1,14 @@
+prometheusK8s:
+  volumeClaimTemplate:
+    spec:
+      storageClassName: ocs-storagecluster-ceph-rbd
+      resources:
+        requests:
+          storage: 20Gi
+alertmanagerMain:
+  volumeClaimTemplate:
+    spec:
+      storageClassName: ocs-storagecluster-ceph-rbd
+      resources:
+        requests:
+          storage: 10Gi

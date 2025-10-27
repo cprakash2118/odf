@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "2"
+    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"httpd:2.4-ubi8","namespace":"openshift"},"fieldPath":"spec.template.spec.containers[?(@.name==\"httpd\")].image"}]'
+    openshift.io/generated-by: OpenShiftNewApp
+  creationTimestamp: "2025-10-27T16:52:16Z"
+  generation: 2
+  labels:
+    app: yourapp
+    app.kubernetes.io/component: yourapp
+    app.kubernetes.io/instance: yourapp
+  name: yourapp
+  namespace: ballon
+  resourceVersion: "348456"
+  uid: 8ea89d6f-9af9-4666-bf8f-9829b8c15e28
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      deployment: yourapp
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        openshift.io/generated-by: OpenShiftNewApp
+      creationTimestamp: null
+      labels:
+        deployment: yourapp
+    spec:
+      volumes:
+      - name: giga-pvc-vol
+        persistentVolumeClaim:
+          claimName: giga-pvc-q8
+      containers:
+      - image: image-registry.openshift-image-registry.svc:5000/openshift/httpd@sha256:4ebcb4c8ba68620da994e4fad59582a3e50ed58f5e39b2d22edefb8ef804b777
+        imagePullPolicy: IfNotPresent
+        name: httpd
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        - containerPort: 8443
+          protocol: TCP
+        resources: {}
+        volumeMounts:
+        - mountPath: /var/www/html/
+          name: giga-pvc-vol
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2025-10-27T16:52:30Z"
+    lastUpdateTime: "2025-10-27T16:52:30Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2025-10-27T16:52:16Z"
+    lastUpdateTime: "2025-10-27T16:52:30Z"
+    message: ReplicaSet "yourapp-9749595bd" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 2
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1
